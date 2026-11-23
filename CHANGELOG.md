@@ -5,7 +5,7 @@ The version scheme follows the Vexy Lines SDK suite (SemVer-compatible, v1.x ser
 
 ## Unreleased
 
-- Site now uses the fly-january 0.1.1 theme (chrome: vexy)
+- Site now uses the fly-january 0.2.0 theme (chrome: vexy)
 
 - docs: Line-edited `README.md` and `src_docs/` in the house style: prose
   dashes replaced with colons or periods, passive phrasing made active, no
