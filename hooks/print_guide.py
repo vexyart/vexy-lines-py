@@ -1,25 +1,18 @@
 # this_file: hooks/print_guide.py
-"""Use the parent theme's print styles and Fly's page context for print-site 2.9."""
+"""Adapt print-site 2.9's standalone render to the site's normal MkDocs lifecycle."""
 
 from importlib.resources import files as resources
 from pathlib import Path
 
-from fly_january.plugin import alias_materialx_plugins
 from mkdocs.plugins import event_priority
 from mkdocs.structure.files import File
 
 PRINT_STYLES = ("css/print-site.css", "css/print-site-materialx.css")
+template_globals = {}
 
 
-@event_priority(100)
 def on_config(config):
-    # Fly's lookup aliases belong before the configured plugins in print-site's order check.
-    plugins = config.plugins
-    configured = list(plugins)
-    if alias_materialx_plugins(plugins):
-        for name in configured:
-            dict.__setitem__(plugins, name, plugins.pop(name))
-    config.extra_css[:0] = PRINT_STYLES
+    config.extra_css.extend(PRINT_STYLES)
 
 
 def on_files(files, config):
@@ -28,23 +21,30 @@ def on_files(files, config):
         files.append(File.generated(config, path, content=css.read_bytes()))
 
 
-def on_template_context(context, template_name, config):
-    # print-site reuses the 404 context in a new environment without Fly's globals.
+@event_priority(-100)
+def on_env(env, config, files):
+    template_globals.clear()
+    template_globals.update(env.globals)
+    # Capture the expanded topic listings and separate leading headings from tag markup.
+    printer = config.plugins["print-site"]
+    for file in files.documentation_pages():
+        page = file.page
+        if page is not None and page.content is not None:  # Dirty builds skip untouched pages.
+            printer.on_page_content("\n" + page.content, page=page, config=config, files=files)
+
+
+def on_template_context(context, template_name, **kwargs):
+    # print-site renders with a fresh Jinja environment and the 404 template's context.
     if template_name == "404.html":
-        page = config.plugins["print-site"].print_page
-        return config.plugins["fly"].on_page_context(context, page, config)
-
-
-def on_page_context(context, page, **kwargs):
-    # Use the expanded topic index. A newline separates headings from print-site's tag markup.
-    page.html = "\n" + page.content
+        for name, value in template_globals.items():
+            context.setdefault(name, value)
 
 
 def on_post_build(config):
-    # The synthetic page also bypasses the normal post-page event.
-    page = config.plugins["print-site"].print_page
-    path = Path(page.file.abs_dest_path)
-    html = config.plugins["fly"].on_post_page(path.read_text("utf-8"), page, config)
-    # print-site resolves the topic index's relative home link to "#.".
-    html = html.replace('href="#."', 'href="#index"')
+    # The print plugin writes its standalone guide after normal template processing.
+    basename = config.plugins["print-site"].config["print_page_basename"]
+    guide = File(f"{basename}.md", config.docs_dir, config.site_dir, config.use_directory_urls)
+    path = Path(guide.abs_dest_path)
+    html = path.read_text(encoding="utf-8").replace('href="#."', 'href="#index"')
+    html = config.plugins.on_post_template(html, template_name=guide.dest_uri, config=config)
     path.write_text(html, encoding="utf-8")

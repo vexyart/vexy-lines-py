@@ -43,9 +43,10 @@ hooks:
 
 plugins:
   - fly
-  - search
-  - meta
-  - tags
+  # Explicit entry points keep print-site last when Fly registers theme aliases.
+  - materialx/search
+  - materialx/meta
+  - materialx/tags
   - awesome-nav
   - autorefs
   - mkdocstrings:
