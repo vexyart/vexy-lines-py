@@ -28,7 +28,13 @@ import of it anywhere in the source tree.
 | `ruff` | `>=0.9.7` | Linter and formatter |
 | `mypy` | `>=1.15.0` | Static type checking |
 | `mkdocs` | `>=1.6` | Documentation site builder |
-| `mkdocs-materialx` | `>=2.0` | MaterialX theme for documentation |
+| `mkdocs-materialx` | `>=2.0` | MaterialX in the Hatch development environment |
 | `Pygments` | `>=2.18,<2.19` | Syntax highlighting in docs |
 
 See `[tool.hatch.envs.default]` in `pyproject.toml` for the authoritative list.
+
+## Documentation build
+
+`bash build.sh --docs --strict` installs its own Python 3.13 tool environment
+with ProperDocs 1.6.7, MkDocs 1.6.1, fly-january 0.1.0, MaterialX 10.1.8
+and pymdown-extensions 11.0.1. The wrapper also pins the site's plugins.

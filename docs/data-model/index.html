@@ -10,6 +10,8 @@
       
       
       
+        <link rel="canonical" href="https://vexy.dev/vexy-lines-py/data-model/">
+      
       
         <link rel="prev" href="../file-format/">
       
@@ -20,8 +22,15 @@
         
       
       
-      <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      
+      
+        
+        
+        
+          <link rel="icon" href="../assets/images/favicon.png">
+        
+      
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-materialx-10.1.8">
     
     
       
@@ -29,15 +38,21 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+  
+      <link rel="stylesheet" href="../assets/stylesheets/main.314bbef5.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.a45159b5.min.css">
       
-      
-
+    
+  <link rel="stylesheet" data-fly-photoswipe href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css"
+      integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/fly/fly.css?v=24c03d88bb">
 
     
+
+    
+
     
       
     
@@ -51,13 +66,35 @@
       
     
     
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../css/print-site.css">
+    
+      <link rel="stylesheet" href="../css/print-site-materialx.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+  
+  <script>try{if(sessionStorage.getItem("fly-l2")==="in"){document.documentElement.dataset.flyL2="in";sessionStorage.removeItem("fly-l2")}}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&icon_names=arrow_back,arrow_forward,dark_mode,light_mode&display=block">
+  <script>try{document.fonts.load('20px "Material Symbols Outlined"',"arrow_backarrow_forwarddark_modelight_mode").then(function(f){if(f.length)document.documentElement.classList.add("fly-msym")})}catch(e){}</script>
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/cmv5add.css" data-fly-font>
+  <link rel="stylesheet" href="https://use.typekit.net/cna4jfp.css" data-fly-font>
+  <link rel="stylesheet" href="https://use.typekit.net/wck5koo.css" data-fly-font>
+  <script src="https://i.vexy.art/menu/vexy.js" defer></script>
+
   </head>
+  
+  
   
   
     
@@ -67,12 +104,14 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass" class="fly-margin-left fly-chrome-vexy" data-fly-hue="teal">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
     <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
     <div data-md-component="skip">
       
         
@@ -86,11 +125,8 @@
     </div>
     
     
-<div class="vexy-top-nav" style="width: 100%;">
-  <script src="https://i.vexy.art/vl/webcode/vexy-lines-menu.js"></script>
-  <vexy-lines-menu></vexy-lines-menu>
-</div>
-
+  <vexy-menu mode="dark" site-label="vexy-lines-py" site-url="https://vexy.dev/vexy-lines-py/" mobile-menu="materialx" mobile-search="materialx"></vexy-menu>
+  
       
 
   
@@ -130,7 +166,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Light mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -140,7 +176,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Dark mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -154,6 +190,46 @@
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
     
     
   </nav>
@@ -191,10 +267,11 @@
     vexy-lines-py
   </label>
   
-  <ul class="md-nav__list" data-md-scrollfix>
+  <ul class="md-nav__list">
     
       
       
+  
   
   
   
@@ -204,7 +281,7 @@
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Overview">
     
   
     Overview
@@ -226,12 +303,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../installation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Installation">
     
   
     Installation
@@ -253,12 +331,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../api-reference/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="API Reference">
     
   
     API Reference
@@ -280,12 +359,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../file-format/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="File Format">
     
   
     File Format
@@ -305,13 +385,13 @@
       
   
   
+  
     
   
   
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
@@ -321,7 +401,7 @@
           
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Data Model">
     
   
     Data Model
@@ -339,7 +419,7 @@
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Data Model">
     
   
     Data Model
@@ -358,14 +438,16 @@
   
   
   
+  
+    
     
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      Data Model
     </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+    <ul class="md-nav__list" data-md-component="toc">
       
         <li class="md-nav__item">
   <a href="#type-hierarchy" class="md-nav__link">
@@ -447,12 +529,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../examples/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Examples">
     
   
     Examples
@@ -474,15 +557,100 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../changelog/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Changelog">
     
   
     Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Topics">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Source API">
+    
+  
+    Source API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../print_page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis" title="Print this guide">
+    
+  
+    Print this guide
   
 
     
@@ -512,14 +680,16 @@
   
   
   
+  
+    
     
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      Data Model
     </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+    <ul class="md-nav__list" data-md-component="toc">
       
         <li class="md-nav__item">
   <a href="#type-hierarchy" class="md-nav__link">
@@ -598,20 +768,26 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+  
+
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
 
-
-
-<h1 id="data-model">Data Model<a class="headerlink" href="#data-model" title="Permanent link">&para;</a></h1>
+<h1 id="data-model">Data Model<a aria-label="Permanent link" class="headerlink" href="#data-model" title="Permanent link">&para;</a></h1>
 <p><code>vexy-lines-py</code> represents a parsed <code>.lines</code> document as a tree of typed
 dataclasses.  All types are importable from <code>vexy_lines</code> directly.</p>
-<h2 id="type-hierarchy">Type hierarchy<a class="headerlink" href="#type-hierarchy" title="Permanent link">&para;</a></h2>
+<h2 id="type-hierarchy">Type hierarchy<a aria-label="Permanent link" class="headerlink" href="#type-hierarchy" title="Permanent link">&para;</a></h2>
 <div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>LinesDocument
 ├── caption: str                    project name
 ├── version: str                    app version that wrote the file
-├── dpi: int                        root-level DPI (from &lt;Project dpi=&quot;...&quot;&gt;)
+├── dpi: int                        root-level DPI (from &lt;Project dpi="..."&gt;)
 ├── props: DocumentProps            canvas dimensions and stroke limits
 ├── groups: list[GroupInfo | LayerInfo]   top-level layer tree
 ├── source_image_data: bytes | None first document-scope JPEG (convenience)
@@ -649,7 +825,7 @@ FillNode                            one fill algorithm instance
 └── image_filters: list[ImageFilterEntry]
 
 FillParams
-├── fill_type: str                  e.g. &quot;linear&quot;, &quot;circular&quot;, &quot;handmade&quot;
+├── fill_type: str                  e.g. "linear", "circular", "handmade"
 ├── color: str                      normalised hex: #RRGGBB or #RRGGBBAA
 ├── interval: float                 line spacing in mm
 ├── angle: float                    stroke angle in degrees
@@ -664,9 +840,9 @@ FillParams
 ├── shear: float                    shear distortion angle in degrees
 └── raw: dict[str, str]             all XML attributes (unmodified)
 
-ImageFilterEntry                    one entry in a fill&#39;s filter chain
+ImageFilterEntry                    one entry in a fill's filter chain
 ├── type_id: int                    upstream numeric type (0–9)
-├── name: str                       MCP-compatible name e.g. &quot;brightness&quot;
+├── name: str                       MCP-compatible name e.g. "brightness"
 ├── params: dict[str, bool|int|float|str]   typed parameter values
 └── raw: dict[str, str]             original XML attributes
 
@@ -678,7 +854,7 @@ MaskInfo                            from &lt;MaskData&gt;
 SourceImageInfo                     one decoded &lt;SourcePict&gt; payload
 ├── index: int                      1-based position in source_images list
 ├── data: bytes                     decoded JPEG bytes
-├── scope: str                      &quot;document&quot; or &quot;group&quot;
+├── scope: str                      "document" or "group"
 ├── caption: str
 ├── object_id: int | None
 ├── owner_caption: str
@@ -686,30 +862,30 @@ SourceImageInfo                     one decoded &lt;SourcePict&gt; payload
 ├── width: int | None               pixels
 └── height: int | None              pixels
 </code></pre></div>
-<h2 id="walking-the-layer-tree">Walking the layer tree<a class="headerlink" href="#walking-the-layer-tree" title="Permanent link">&para;</a></h2>
+<h2 id="walking-the-layer-tree">Walking the layer tree<a aria-label="Permanent link" class="headerlink" href="#walking-the-layer-tree" title="Permanent link">&para;</a></h2>
 <p><code>LinesDocument.groups</code> is a flat list of top-level nodes. Each node is either
 a <code>GroupInfo</code> (with its own <code>children</code> list) or a <code>LayerInfo</code> (with a <code>fills</code>
 list).  Groups nest recursively.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">vexy_lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse</span><span class="p">,</span> <span class="n">GroupInfo</span><span class="p">,</span> <span class="n">LayerInfo</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="s2">&quot;artwork.lines&quot;</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="s2">"artwork.lines"</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">walk</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-    <span class="n">indent</span> <span class="o">=</span> <span class="s2">&quot;  &quot;</span> <span class="o">*</span> <span class="n">depth</span>
+    <span class="n">indent</span> <span class="o">=</span> <span class="s2">"  "</span> <span class="o">*</span> <span class="n">depth</span>
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">GroupInfo</span><span class="p">):</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">indent</span><span class="si">}</span><span class="s2">[group] </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">caption</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">indent</span><span class="si">}</span><span class="s2">[group] </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">caption</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">walk</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">children</span><span class="p">,</span> <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">LayerInfo</span><span class="p">):</span>
-            <span class="n">vis</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span> <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">visible</span> <span class="k">else</span> <span class="s2">&quot; (hidden)&quot;</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">indent</span><span class="si">}</span><span class="s2">[layer] </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">caption</span><span class="si">!r}{</span><span class="n">vis</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">vis</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">visible</span> <span class="k">else</span> <span class="s2">" (hidden)"</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">indent</span><span class="si">}</span><span class="s2">[layer] </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">caption</span><span class="si">!r}{</span><span class="n">vis</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">fill</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">fills</span><span class="p">:</span>
                 <span class="n">p</span> <span class="o">=</span> <span class="n">fill</span><span class="o">.</span><span class="n">params</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">indent</span><span class="si">}</span><span class="s2">  [</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">fill_type</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">color</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">indent</span><span class="si">}</span><span class="s2">  [</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">fill_type</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">color</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="n">walk</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">groups</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="fill-type-names">Fill type names<a class="headerlink" href="#fill-type-names" title="Permanent link">&para;</a></h2>
+<h2 id="fill-type-names">Fill type names<a aria-label="Permanent link" class="headerlink" href="#fill-type-names" title="Permanent link">&para;</a></h2>
 <p>The <code>fill_type</code> field on <code>FillParams</code> is the MCP-compatible algorithm name:</p>
 <table>
 <thead>
@@ -766,41 +942,41 @@ list).  Groups nest recursively.</p>
 </tbody>
 </table>
 <p>The complete mapping is in <code>vexy_lines.types.FILL_TAG_MAP</code>.</p>
-<h2 id="image-filter-chain">Image filter chain<a class="headerlink" href="#image-filter-chain" title="Permanent link">&para;</a></h2>
+<h2 id="image-filter-chain">Image filter chain<a aria-label="Permanent link" class="headerlink" href="#image-filter-chain" title="Permanent link">&para;</a></h2>
 <p>Each fill can carry an ordered list of <code>ImageFilterEntry</code> objects that are
 applied before stroke rendering.  Filter IDs 0–9 map to named operations:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">vexy_lines.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">IMAGE_FILTER_TYPE_MAP</span>
-<span class="c1"># {0: &quot;brightness&quot;, 1: &quot;contrast&quot;, 2: &quot;blur&quot;, 3: &quot;sharpen&quot;,</span>
-<span class="c1">#  4: &quot;levels&quot;, 5: &quot;shadows_highlights&quot;, 6: &quot;invert&quot;,</span>
-<span class="c1">#  7: &quot;remove_background&quot;, 8: &quot;color&quot;, 9: &quot;gradient&quot;}</span>
+<span class="c1"># {0: "brightness", 1: "contrast", 2: "blur", 3: "sharpen",</span>
+<span class="c1">#  4: "levels", 5: "shadows_highlights", 6: "invert",</span>
+<span class="c1">#  7: "remove_background", 8: "color", 9: "gradient"}</span>
 </code></pre></div>
 <p>Parameter values are typed: <code>bool</code> for <code>"inverted"</code>, <code>int</code> for <code>"left"</code> /
 <code>"right"</code> / <code>"direction"</code>, <code>str</code> for <code>"color"</code>, <code>float</code> for everything else.</p>
 <div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">fill</span> <span class="ow">in</span> <span class="n">layer</span><span class="o">.</span><span class="n">fills</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fill</span><span class="o">.</span><span class="n">image_filters</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">params</span><span class="p">)</span>
-        <span class="c1"># &quot;brightness&quot; {&quot;value&quot;: -12.5}</span>
-        <span class="c1"># &quot;levels&quot;     {&quot;left&quot;: 12, &quot;right&quot;: 224}</span>
+        <span class="c1"># "brightness" {"value": -12.5}</span>
+        <span class="c1"># "levels"     {"left": 12, "right": 224}</span>
 </code></pre></div>
-<h2 id="source-images">Source images<a class="headerlink" href="#source-images" title="Permanent link">&para;</a></h2>
+<h2 id="source-images">Source images<a aria-label="Permanent link" class="headerlink" href="#source-images" title="Permanent link">&para;</a></h2>
 <p>A <code>.lines</code> file can embed more than one source image: one at document level
 and one per group.  <code>LinesDocument.source_images</code> lists them all:</p>
 <div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">img</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">source_images</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">img</span><span class="o">.</span><span class="n">scope</span><span class="p">,</span> <span class="n">img</span><span class="o">.</span><span class="n">owner_path</span><span class="p">,</span>
-          <span class="n">img</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">img</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="s2">&quot;bytes&quot;</span><span class="p">)</span>
-    <span class="c1"># 1  document  &quot;&quot;          1025 1025  48392 bytes</span>
-    <span class="c1"># 2  group     &quot;Background&quot;  512  512  12000 bytes</span>
+          <span class="n">img</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">img</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">img</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="s2">"bytes"</span><span class="p">)</span>
+    <span class="c1"># 1  document  ""          1025 1025  48392 bytes</span>
+    <span class="c1"># 2  group     "Background"  512  512  12000 bytes</span>
 </code></pre></div>
 <p><code>LinesDocument.source_image_data</code> is a convenience shortcut to the first
 document-scope image's bytes (or <code>None</code> when absent).</p>
-<h2 id="accessing-raw-attributes">Accessing raw attributes<a class="headerlink" href="#accessing-raw-attributes" title="Permanent link">&para;</a></h2>
+<h2 id="accessing-raw-attributes">Accessing raw attributes<a aria-label="Permanent link" class="headerlink" href="#accessing-raw-attributes" title="Permanent link">&para;</a></h2>
 <p>Every <code>FillParams.raw</code> dict and every <code>LayerInfo.grid_edges</code> entry holds the
 unmodified XML attribute strings for attributes the parser does not promote to
 named fields.  This is the escape hatch for algorithm-specific or
 undocumented parameters:</p>
-<div class="highlight"><pre><span></span><code><span class="n">fill</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;vert_disp&quot;</span><span class="p">)</span>        <span class="c1"># &quot;0.5&quot;</span>
-<span class="n">fill</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;crossed_dir&quot;</span><span class="p">)</span>      <span class="c1"># &quot;1&quot;</span>
-<span class="n">layer</span><span class="o">.</span><span class="n">grid_edges</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;allocation_t&quot;</span><span class="p">]</span>     <span class="c1"># &quot;0.5&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="n">fill</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"vert_disp"</span><span class="p">)</span>        <span class="c1"># "0.5"</span>
+<span class="n">fill</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"crossed_dir"</span><span class="p">)</span>      <span class="c1"># "1"</span>
+<span class="n">layer</span><span class="o">.</span><span class="n">grid_edges</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"allocation_t"</span><span class="p">]</span>     <span class="c1"># "0.5"</span>
 </code></pre></div>
 
 
@@ -809,6 +985,17 @@ undocumented parameters:</p>
 
 
 
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../topics/#tag:developer-guide" class="md-tag md-tag-icon">Developer guide</a>
+      
+    
+  </nav>
 
 
 
@@ -821,27 +1008,39 @@ undocumented parameters:</p>
           
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
-        
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
       </main>
       
+  
         <footer class="md-footer">
   
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
   
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
-      
-    </div>
-  </div>
 </footer>
       
+  <vexy-footer mode="dark"></vexy-footer>
+
     </div>
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
@@ -851,11 +1050,17 @@ undocumented parameters:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.sections"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "code": null, "features": ["navigation.path", "toc.follow", "content.code.copy", "navigation.sections"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+  
+      <script src="../assets/javascripts/bundle.fc193f93.min.js"></script>
+      
+        <script src="../js/print-site.js"></script>
       
     
+  <script src="../assets/fly/fly-bridge.js?v=86c9984233"></script>
+  <script type="module" src="../assets/fly/fly.js?v=f51ac22526"></script>
+
   </body>
 </html>

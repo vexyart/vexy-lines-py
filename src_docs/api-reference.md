@@ -214,7 +214,7 @@ def rename_objects(
 
 ### `set_visibility(lines_path, output_path, visible) -> int`
 
-Set the `visible` attribute on objects in a `.lines` file by object ID. For every element whose `object_id` is a key in *visible*, sets the `visible` attribute to `"1"` (True) or `"0"` (False). Everything else is preserved byte-for-byte, with the same preservation, in-place, empty-mapping, and `FileNotFoundError` semantics as [`rename_objects`](#rename_objectslines_path-output_path-renames---int).
+Set the `visible` attribute on objects in a `.lines` file by object ID. For every element whose `object_id` is a key in *visible*, sets the `visible` attribute to `"1"` (True) or `"0"` (False). Everything else is preserved byte-for-byte, with the same preservation, in-place, empty-mapping, and `FileNotFoundError` semantics as [`rename_objects`](#rename_objectslines_path-output_path-renames-int).
 
 Vexy Lines stores per-object visibility as a `visible="0"` / `visible="1"` XML attribute (absent means visible). Toggling visibility *live* over the app's MCP API does **not** change what the app exports; baking the attribute into a copy of the file and re-opening it does. This is how the AI-rename feature renders one fill in isolation: write a copy with every other fill set to `visible="0"`, open that file, and export. See [Document Structure](https://help.vexy.art/lines/articles/document-structure-overview/) for how groups, layers, and fills nest.
 

@@ -1,9 +1,9 @@
 # this_file: mkdocs.yml
 site_name: "vexy-lines-py"
+site_url: https://vexy.dev/vexy-lines-py/
 site_description: "Pure-Python parser for Vexy Lines .lines vector art files"
 theme:
-  custom_dir: overrides
-  name: materialx
+  name: fly-january
   features:
     - navigation.path
     - toc.follow
@@ -11,17 +11,21 @@ theme:
     - navigation.sections
   palette:
     - scheme: slate
-      primary: teal
       toggle:
         icon: material/brightness-7
         name: Light mode
     - scheme: default
-      primary: teal
       toggle:
         icon: material/brightness-4
         name: Dark mode
 docs_dir: src_docs
 site_dir: docs
+extra:
+  fly:
+    chrome: vexy
+    chrome_options:
+      site-label: vexy-lines-py
+    hue: teal
 markdown_extensions:
   - pymdownx.highlight:
       auto_title: true
@@ -34,10 +38,14 @@ markdown_extensions:
   - toc:
       permalink: true
 
+hooks:
+  - hooks/print_guide.py
+
 plugins:
-  - materialx/search
-  - materialx/meta
-  - materialx/tags
+  - fly
+  - search
+  - meta
+  - tags
   - awesome-nav
   - autorefs
   - mkdocstrings:
@@ -50,5 +58,6 @@ plugins:
             show_root_heading: true
             show_source: true
   - print-site:
+      include_css: false  # The hook supplies the plugin's MaterialX print styles for Fly.
       add_to_navigation: true
       print_page_title: Print this guide
