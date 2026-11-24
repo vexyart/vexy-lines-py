@@ -3,7 +3,7 @@ site_name: "vexy-lines-py"
 site_url: https://vexy.dev/vexy-lines-py/
 site_description: "Pure-Python parser for Vexy Lines .lines vector art files"
 theme:
-  name: fly-january
+  name: fly-january-remote
   features:
     - navigation.path
     - toc.follow

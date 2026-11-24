@@ -11,7 +11,8 @@ def test_print_guide_contains_themed_pages_and_expanded_topics() -> None:
     assert 'id="print-site-page"' in guide
     assert '<vexy-menu ' in guide and '<vexy-footer ' in guide
     assert 'data-fly-hue="teal"' in guide
-    for asset in ("assets/fly/fly.css", "css/print-site.css", "css/print-site-materialx.css"):
+    assert 'href="https://fontlab.dev/fontlab-www-docstheme/fly/latest/fly.css' in guide
+    for asset in ("css/print-site.css", "css/print-site-materialx.css"):
         assert f'href="../{asset}' in guide and (site / asset).is_file()
     for anchor in ("api-reference-api-reference", "topics-tag:api"):
         assert f'href="#{anchor}"' in guide and f'id="{anchor}"' in guide
