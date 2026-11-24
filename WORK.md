@@ -4,7 +4,7 @@ this_file: WORK.md
 
 # Work log
 
-## 2026-11-23 — fly-january 0.2.0
+## 2026-11-23 — fly-january 0.2.1
 
 - Switched the site to Vexy chrome and preserved the printable guide with the MaterialX print styles.
 - Updated the print hook to use public MkDocs events. A clean rebuild reproduced all 69 site files byte for byte.

@@ -36,5 +36,5 @@ See `[tool.hatch.envs.default]` in `pyproject.toml` for the authoritative list.
 ## Documentation build
 
 `bash build.sh --docs --strict` installs its own Python 3.13 tool environment
-with ProperDocs 1.6.7, MkDocs 1.6.1, fly-january 0.2.0, MaterialX 10.1.8
+with ProperDocs 1.6.7, MkDocs 1.6.1, fly-january 0.2.1, MaterialX 10.1.8
 and pymdown-extensions 11.0.1. The wrapper also pins the site's plugins.

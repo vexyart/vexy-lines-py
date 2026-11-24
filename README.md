@@ -156,7 +156,7 @@ The mapping from XML tags to these names is available as `FILL_TAG_MAP`. The ful
 [Read the docs](https://vexy.dev/vexy-lines-py/) for the complete API reference, file format specification, and more examples.
 
 Run `bash build.sh --docs --strict` to rebuild the tracked `docs/` site from
-`src_docs/`. The wrapper installs fly-january 0.2.0 and uses the Vexy menu and footer.
+`src_docs/`. The wrapper installs fly-january 0.2.1 and uses the Vexy menu and footer.
 
 ## License
 

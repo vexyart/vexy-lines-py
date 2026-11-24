@@ -9,7 +9,7 @@ if [[ "${1:-}" == --docs ]]; then
   exec uvx --python 3.13 --from properdocs==1.6.7 \
     --with mkdocs==1.6.1 \
     --with mkdocs-materialx==10.1.8 \
-    --with fly-january==0.2.0 \
+    --with fly-january==0.2.1 \
     --with mkdocs-awesome-nav==3.3.0 \
     --with mkdocstrings[python]==1.0.7 \
     --with mkdocstrings-python==2.0.9 \
