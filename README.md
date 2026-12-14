@@ -111,17 +111,17 @@ Both raise `FileNotFoundError` if `lines_path` is missing.
 
 ## Types
 
-| Type | Key attributes |
-|------|----------------|
-| `LinesDocument` | `caption`, `version`, `dpi`, `props`, `groups`, `source_image_data`, `source_images`, `preview_image_data` |
-| `DocumentProps` | `width_mm`, `height_mm`, `dpi`, `thickness_min/max`, `interval_min/max` |
-| `GroupInfo` | `caption`, `object_id`, `expanded`, `children: list[GroupInfo | LayerInfo]` |
-| `LayerInfo` | `caption`, `object_id`, `visible`, `mask`, `fills: list[FillNode]`, `grid_edges` |
-| `FillNode` | `xml_tag`, `caption`, `params: FillParams`, `image_filters: list[ImageFilterEntry]`, `object_id` |
-| `FillParams` | `fill_type`, `color`, `interval`, `angle`, `thickness`, `smoothness`, `uplimit`, `downlimit`, `multiplier`, `dispersion`, `shear`, `raw` |
-| `ImageFilterEntry` | `type_id`, `name`, `params`, `raw` |
-| `MaskInfo` | `mask_type`, `invert`, `tolerance` |
-| `SourceImageInfo` | `index`, `data`, `scope`, `caption`, `object_id`, `owner_caption`, `owner_path`, `width`, `height` |
+| Type               | Key attributes                                                                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `LinesDocument`    | `caption`, `version`, `dpi`, `props`, `groups`, `source_image_data`, `source_images`, `preview_image_data`                               |
+| `DocumentProps`    | `width_mm`, `height_mm`, `dpi`, `thickness_min/max`, `interval_min/max`                                                                  |
+| `GroupInfo`        | `caption`, `object_id`, `expanded`, \`children: list\[GroupInfo                                                                          |
+| `LayerInfo`        | `caption`, `object_id`, `visible`, `mask`, `fills: list[FillNode]`, `grid_edges`                                                         |
+| `FillNode`         | `xml_tag`, `caption`, `params: FillParams`, `image_filters: list[ImageFilterEntry]`, `object_id`                                         |
+| `FillParams`       | `fill_type`, `color`, `interval`, `angle`, `thickness`, `smoothness`, `uplimit`, `downlimit`, `multiplier`, `dispersion`, `shear`, `raw` |
+| `ImageFilterEntry` | `type_id`, `name`, `params`, `raw`                                                                                                       |
+| `MaskInfo`         | `mask_type`, `invert`, `tolerance`                                                                                                       |
+| `SourceImageInfo`  | `index`, `data`, `scope`, `caption`, `object_id`, `owner_caption`, `owner_path`, `width`, `height`                                       |
 
 `FillParams.raw` holds every original XML attribute, including algorithm-specific keys not promoted to named fields.
 
@@ -133,19 +133,19 @@ Colors are normalised to `#RRGGBB` (opaque) or `#RRGGBBAA`. The raw Vexy Lines `
 
 11 fill algorithms are recognised in `FillParams.fill_type`:
 
-| Value | Algorithm | XML Tag |
-|-------|-----------|---------|
-| `linear` | Parallel straight lines | `LinearStrokesTmpl` |
-| `wave` | Sine-wave strokes | `SigmoidStrokesTmpl` |
-| `circular` | Concentric circles | `CircleStrokesTmpl` |
-| `radial` | Lines radiating from a centre point | `RadialStrokesTmpl` |
-| `spiral` | Archimedean spirals | `SpiralStrokesTmpl` |
-| `scribble` | Random scribble-style strokes | `ScribbleStrokesTmpl` |
-| `halftone` | Halftone dot/line patterns | `HalftoneStrokesTmpl` |
-| `handmade` | Sketch-style handmade strokes | `FreeCurveStrokesTmpl` |
-| `fractals` | Fractal / Peano space-filling strokes | `PeanoStrokesTmpl` |
-| `trace` | Strokes following image contours | `TracedAreaTmpl` |
-| `source_strokes` | Strokes derived from the source image | `SourceStrokes` |
+| Value            | Algorithm                             | XML Tag                |
+| ---------------- | ------------------------------------- | ---------------------- |
+| `linear`         | Parallel straight lines               | `LinearStrokesTmpl`    |
+| `wave`           | Sine-wave strokes                     | `SigmoidStrokesTmpl`   |
+| `circular`       | Concentric circles                    | `CircleStrokesTmpl`    |
+| `radial`         | Lines radiating from a centre point   | `RadialStrokesTmpl`    |
+| `spiral`         | Archimedean spirals                   | `SpiralStrokesTmpl`    |
+| `scribble`       | Random scribble-style strokes         | `ScribbleStrokesTmpl`  |
+| `halftone`       | Halftone dot/line patterns            | `HalftoneStrokesTmpl`  |
+| `handmade`       | Sketch-style handmade strokes         | `FreeCurveStrokesTmpl` |
+| `fractals`       | Fractal / Peano space-filling strokes | `PeanoStrokesTmpl`     |
+| `trace`          | Strokes following image contours      | `TracedAreaTmpl`       |
+| `source_strokes` | Strokes derived from the source image | `SourceStrokes`        |
 
 `FreeCurveStrokesTmpl` with attribute `type_conv="9"` is resolved to `trace` at parse time (otherwise `handmade`).
 

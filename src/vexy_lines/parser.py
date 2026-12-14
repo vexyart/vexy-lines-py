@@ -465,11 +465,7 @@ def _source_pict_elements(root: ET.Element) -> list[ET.Element]:
     """Return canonical non-reference SourcePict elements, document source first."""
     direct = [child for child in root if child.tag == "SourcePict" and not _is_href(child)]
     seen = {id(elem) for elem in direct}
-    nested = [
-        elem
-        for elem in root.iter("SourcePict")
-        if id(elem) not in seen and not _is_href(elem)
-    ]
+    nested = [elem for elem in root.iter("SourcePict") if id(elem) not in seen and not _is_href(elem)]
     return [*direct, *nested]
 
 

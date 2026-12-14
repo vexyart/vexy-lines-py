@@ -5,8 +5,8 @@
 
 ### Mar 30, 2026
 
-| ID | Time | T | Title | Read |
-|----|------|---|-------|------|
-| #2339 | 12:29 PM | ✅ | Added parse_string import to parser test file | ~259 |
-| #2335 | 2:57 AM | 🔴 | Fixed all critical MCP client and parser bugs across vexy-lines SDK | ~723 |
-</claude-mem-context>
+| ID                    | Time     | T   | Title                                                               | Read |
+| --------------------- | -------- | --- | ------------------------------------------------------------------- | ---- |
+| #2339                 | 12:29 PM | ✅  | Added parse_string import to parser test file                       | ~259 |
+| #2335                 | 2:57 AM  | 🔴  | Fixed all critical MCP client and parser bugs across vexy-lines SDK | ~723 |
+| </claude-mem-context> |          |     |                                                                     |      |

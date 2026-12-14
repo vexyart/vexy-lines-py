@@ -6,6 +6,7 @@ The version scheme follows the Vexy Lines SDK suite (SemVer-compatible, v1.x ser
 ## Unreleased
 
 - Documentation builds use fly-january 0.4.0 or later (remote theme assets).
+
 - Documentation builds use fly-january 0.3.0 or later.
 
 - PyPI Trusted Publishing requires the project owner to configure or confirm a GitHub publisher for `vexyart/vexy-lines-py`, workflow `release.yml`, environment `pypi`.

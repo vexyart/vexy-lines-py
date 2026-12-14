@@ -20,9 +20,9 @@ print(doc.caption, doc.dpi)
 
 **Args:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `path` | `str \| Path` | Path to the `.lines` file |
+| Parameter | Type          | Description               |
+| --------- | ------------- | ------------------------- |
+| `path`    | `str \| Path` | Path to the `.lines` file |
 
 **Returns:** `LinesDocument` with the full layer tree, document properties, and decoded images.
 
@@ -37,7 +37,7 @@ print(doc.caption, doc.dpi)
 def parse(path: str | Path) -> LinesDocument: ...
 ```
 
----
+______________________________________________________________________
 
 ### `parse_string(xml) -> LinesDocument`
 
@@ -53,9 +53,9 @@ print(doc.caption, doc.dpi)
 
 **Args:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `xml` | `str` | Raw XML string from a `.lines` file |
+| Parameter | Type  | Description                         |
+| --------- | ----- | ----------------------------------- |
+| `xml`     | `str` | Raw XML string from a `.lines` file |
 
 **Returns:** `LinesDocument` with the full layer tree, document properties, and decoded images.
 
@@ -69,7 +69,7 @@ print(doc.caption, doc.dpi)
 def parse_string(xml: str) -> LinesDocument: ...
 ```
 
----
+______________________________________________________________________
 
 ### `extract_source_image(path, output) -> Path`
 
@@ -83,10 +83,10 @@ extract_source_image("artwork.lines", "source.jpg")
 
 **Args:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `path` | `str \| Path` | Path to the `.lines` file |
-| `output` | `str \| Path` | Destination path for the JPEG |
+| Parameter | Type          | Description                   |
+| --------- | ------------- | ----------------------------- |
+| `path`    | `str \| Path` | Path to the `.lines` file     |
+| `output`  | `str \| Path` | Destination path for the JPEG |
 
 **Returns:** Resolved output `Path`.
 
@@ -95,7 +95,7 @@ extract_source_image("artwork.lines", "source.jpg")
 - `FileNotFoundError`: `.lines` file does not exist
 - `ValueError`: no source image embedded in the file
 
----
+______________________________________________________________________
 
 ### `extract_preview_image(path, output) -> Path`
 
@@ -109,10 +109,10 @@ extract_preview_image("artwork.lines", "preview.png")
 
 **Args:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `path` | `str \| Path` | Path to the `.lines` file |
-| `output` | `str \| Path` | Destination path for the PNG |
+| Parameter | Type          | Description                  |
+| --------- | ------------- | ---------------------------- |
+| `path`    | `str \| Path` | Path to the `.lines` file    |
+| `output`  | `str \| Path` | Destination path for the PNG |
 
 **Returns:** Resolved output `Path`.
 
@@ -121,7 +121,7 @@ extract_preview_image("artwork.lines", "preview.png")
 - `FileNotFoundError`: `.lines` file does not exist
 - `ValueError`: no preview image embedded in the file
 
----
+______________________________________________________________________
 
 ### `replace_source_image(lines_path, new_image_path, output_path, *, target_size) -> Path`
 
@@ -142,12 +142,12 @@ replace_source_image(
 
 **Args:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `lines_path` | `str \| Path` | Path to the source `.lines` file (template) |
-| `new_image_path` | `str \| Path` | Path to the replacement image (JPEG, PNG, etc.) |
-| `output_path` | `str \| Path` | Where to write the modified `.lines` file |
-| `target_size` | `tuple[int, int] \| None` | Optional `(width, height)` to resize the new image to fit |
+| Parameter        | Type                      | Description                                               |
+| ---------------- | ------------------------- | --------------------------------------------------------- |
+| `lines_path`     | `str \| Path`             | Path to the source `.lines` file (template)               |
+| `new_image_path` | `str \| Path`             | Path to the replacement image (JPEG, PNG, etc.)           |
+| `output_path`    | `str \| Path`             | Where to write the modified `.lines` file                 |
+| `target_size`    | `tuple[int, int] \| None` | Optional `(width, height)` to resize the new image to fit |
 
 When `target_size` is provided and the new image dimensions differ, the image is scaled to fit within the target dimensions (maintaining aspect ratio) and centred on a white canvas. White padding is correct for Vexy Lines: fill algorithms treat white as "no strokes".
 
@@ -170,7 +170,7 @@ def replace_source_image(
 ) -> Path: ...
 ```
 
----
+______________________________________________________________________
 
 ### `rename_objects(lines_path, output_path, renames) -> int`
 
@@ -188,11 +188,11 @@ print(f"Renamed {n} object(s)")
 
 **Args:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `lines_path` | `str \| Path` | Path to the source `.lines` file |
-| `output_path` | `str \| Path` | Where to write the renamed file; may equal `lines_path` to edit in place |
-| `renames` | `Mapping[int, str]` | Mapping of `object_id` to the new caption string |
+| Parameter     | Type                | Description                                                              |
+| ------------- | ------------------- | ------------------------------------------------------------------------ |
+| `lines_path`  | `str \| Path`       | Path to the source `.lines` file                                         |
+| `output_path` | `str \| Path`       | Where to write the renamed file; may equal `lines_path` to edit in place |
+| `renames`     | `Mapping[int, str]` | Mapping of `object_id` to the new caption string                         |
 
 **Returns:** The number of elements actually renamed. A caption already equal to its target is not counted. An empty *renames* mapping copies the file unchanged and returns `0`.
 
@@ -210,7 +210,7 @@ def rename_objects(
 ) -> int: ...
 ```
 
----
+______________________________________________________________________
 
 ### `set_visibility(lines_path, output_path, visible) -> int`
 
@@ -228,11 +228,11 @@ print(f"Changed visibility on {n} object(s)")
 
 **Args:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `lines_path` | `str \| Path` | Path to the source `.lines` file |
-| `output_path` | `str \| Path` | Where to write the modified file; may equal `lines_path` to edit in place |
-| `visible` | `Mapping[int, bool]` | Mapping of `object_id` to desired visibility |
+| Parameter     | Type                 | Description                                                               |
+| ------------- | -------------------- | ------------------------------------------------------------------------- |
+| `lines_path`  | `str \| Path`        | Path to the source `.lines` file                                          |
+| `output_path` | `str \| Path`        | Where to write the modified file; may equal `lines_path` to edit in place |
+| `visible`     | `Mapping[int, bool]` | Mapping of `object_id` to desired visibility                              |
 
 **Returns:** The number of elements whose `visible` attribute was changed.
 
@@ -250,7 +250,7 @@ def set_visibility(
 ) -> int: ...
 ```
 
----
+______________________________________________________________________
 
 ## Dataclasses
 
@@ -258,119 +258,119 @@ def set_visibility(
 
 Everything parsed from a `.lines` file.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `caption` | `str` | Project name from the root `<Project>` element |
-| `version` | `str` | Vexy Lines app version that created the file |
-| `dpi` | `int` | Document resolution (default 300) |
-| `props` | `DocumentProps` | Canvas dimensions and stroke limits |
-| `groups` | `list[GroupInfo \| LayerInfo]` | Top-level layer tree |
-| `source_image_data` | `bytes \| None` | Decoded JPEG bytes of the source image |
-| `preview_image_data` | `bytes \| None` | Decoded PNG bytes of the preview |
+| Field                | Type                           | Description                                    |
+| -------------------- | ------------------------------ | ---------------------------------------------- |
+| `caption`            | `str`                          | Project name from the root `<Project>` element |
+| `version`            | `str`                          | Vexy Lines app version that created the file   |
+| `dpi`                | `int`                          | Document resolution (default 300)              |
+| `props`              | `DocumentProps`                | Canvas dimensions and stroke limits            |
+| `groups`             | `list[GroupInfo \| LayerInfo]` | Top-level layer tree                           |
+| `source_image_data`  | `bytes \| None`                | Decoded JPEG bytes of the source image         |
+| `preview_image_data` | `bytes \| None`                | Decoded PNG bytes of the preview               |
 
 All fields have defaults, so `LinesDocument()` creates a valid empty document.
 
----
+______________________________________________________________________
 
 ### `DocumentProps`
 
 Canvas dimensions and stroke range limits from the `<Document>` element.
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| `width_mm` | `float` | `0.0` | Canvas width in millimetres |
-| `height_mm` | `float` | `0.0` | Canvas height in millimetres |
-| `dpi` | `int` | `300` | Document resolution |
-| `thickness_min` | `float` | `0.0` | Minimum stroke thickness (mm) |
-| `thickness_max` | `float` | `0.0` | Maximum stroke thickness (mm) |
-| `interval_min` | `float` | `0.0` | Minimum line spacing (mm) |
-| `interval_max` | `float` | `0.0` | Maximum line spacing (mm) |
+| Field           | Type    | Default | Description                   |
+| --------------- | ------- | ------- | ----------------------------- |
+| `width_mm`      | `float` | `0.0`   | Canvas width in millimetres   |
+| `height_mm`     | `float` | `0.0`   | Canvas height in millimetres  |
+| `dpi`           | `int`   | `300`   | Document resolution           |
+| `thickness_min` | `float` | `0.0`   | Minimum stroke thickness (mm) |
+| `thickness_max` | `float` | `0.0`   | Maximum stroke thickness (mm) |
+| `interval_min`  | `float` | `0.0`   | Minimum line spacing (mm)     |
+| `interval_max`  | `float` | `0.0`   | Maximum line spacing (mm)     |
 
 Maps from XML attributes: `thicknessMin` -> `thickness_min`, `thicknessMax` -> `thickness_max`, `intervalMin` -> `interval_min`, `intervalMax` -> `interval_max`.
 
----
+______________________________________________________________________
 
 ### `GroupInfo`
 
 A group (`<LrSection>` element) containing layers and sub-groups.
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| `caption` | `str` | -- | Group name |
-| `object_id` | `int \| None` | `None` | Unique ID, or `None` for href references |
-| `expanded` | `bool` | `True` | Whether the group is expanded in the UI |
-| `children` | `list[GroupInfo \| LayerInfo]` | `[]` | Child nodes |
+| Field       | Type                           | Default | Description                              |
+| ----------- | ------------------------------ | ------- | ---------------------------------------- |
+| `caption`   | `str`                          | --      | Group name                               |
+| `object_id` | `int \| None`                  | `None`  | Unique ID, or `None` for href references |
+| `expanded`  | `bool`                         | `True`  | Whether the group is expanded in the UI  |
+| `children`  | `list[GroupInfo \| LayerInfo]` | `[]`    | Child nodes                              |
 
----
+______________________________________________________________________
 
 ### `LayerInfo`
 
 A single layer (`<FreeMesh>` element) with fills and optional mask.
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| `caption` | `str` | -- | Layer name |
-| `object_id` | `int \| None` | `None` | Unique ID |
-| `visible` | `bool` | `True` | Whether the layer is visible |
-| `mask` | `MaskInfo \| None` | `None` | Mask settings |
-| `fills` | `list[FillNode]` | `[]` | Ordered fill algorithms |
-| `grid_edges` | `list[dict[str, str]]` | `[]` | Mesh deformation data |
+| Field        | Type                   | Default | Description                  |
+| ------------ | ---------------------- | ------- | ---------------------------- |
+| `caption`    | `str`                  | --      | Layer name                   |
+| `object_id`  | `int \| None`          | `None`  | Unique ID                    |
+| `visible`    | `bool`                 | `True`  | Whether the layer is visible |
+| `mask`       | `MaskInfo \| None`     | `None`  | Mask settings                |
+| `fills`      | `list[FillNode]`       | `[]`    | Ordered fill algorithms      |
+| `grid_edges` | `list[dict[str, str]]` | `[]`    | Mesh deformation data        |
 
 Each entry in `grid_edges` is a dict with a `"type"` key (`"row_grid_edge"` or `"col_grid_edge"`) plus all XML attributes as string key-value pairs.
 
----
+______________________________________________________________________
 
 ### `FillNode`
 
 A single fill algorithm instance inside a layer.
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| `xml_tag` | `str` | -- | Original XML tag (e.g. `"LinearStrokesTmpl"`) |
-| `caption` | `str` | -- | Fill name as shown in the UI |
-| `params` | `FillParams` | -- | All fill parameters |
-| `object_id` | `int \| None` | `None` | Unique ID |
+| Field       | Type          | Default | Description                                   |
+| ----------- | ------------- | ------- | --------------------------------------------- |
+| `xml_tag`   | `str`         | --      | Original XML tag (e.g. `"LinearStrokesTmpl"`) |
+| `caption`   | `str`         | --      | Fill name as shown in the UI                  |
+| `params`    | `FillParams`  | --      | All fill parameters                           |
+| `object_id` | `int \| None` | `None`  | Unique ID                                     |
 
----
+______________________________________________________________________
 
 ### `FillParams`
 
 Numeric and colour parameters for a fill algorithm.
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| `fill_type` | `str` | -- | Algorithm name (e.g. `"linear"`, `"circular"`) |
-| `color` | `str` | -- | Normalised hex colour (`#RRGGBB` or `#RRGGBBAA`) |
-| `interval` | `float` | `0.0` | Line spacing in mm |
-| `angle` | `float` | `0.0` | Stroke angle in degrees |
-| `thickness` | `float` | `0.0` | Stroke thickness (from XML `thick_gap`) |
-| `thickness_min` | `float` | `0.0` | Minimum thickness (from XML `base_width`) |
-| `smoothness` | `float` | `0.0` | Curve smoothness factor |
-| `uplimit` | `float` | `0.0` | Upper brightness threshold (0--255) |
-| `downlimit` | `float` | `255.0` | Lower brightness threshold (0--255) |
-| `multiplier` | `float` | `1.0` | Width multiplier |
-| `base_width` | `float` | `0.0` | Baseline stroke width in mm |
-| `dispersion` | `float` | `0.0` | Random perpendicular offset |
-| `shear` | `float` | `0.0` | Shear distortion angle in degrees |
-| `raw` | `dict[str, str]` | `{}` | All original XML attributes |
+| Field           | Type             | Default | Description                                      |
+| --------------- | ---------------- | ------- | ------------------------------------------------ |
+| `fill_type`     | `str`            | --      | Algorithm name (e.g. `"linear"`, `"circular"`)   |
+| `color`         | `str`            | --      | Normalised hex colour (`#RRGGBB` or `#RRGGBBAA`) |
+| `interval`      | `float`          | `0.0`   | Line spacing in mm                               |
+| `angle`         | `float`          | `0.0`   | Stroke angle in degrees                          |
+| `thickness`     | `float`          | `0.0`   | Stroke thickness (from XML `thick_gap`)          |
+| `thickness_min` | `float`          | `0.0`   | Minimum thickness (from XML `base_width`)        |
+| `smoothness`    | `float`          | `0.0`   | Curve smoothness factor                          |
+| `uplimit`       | `float`          | `0.0`   | Upper brightness threshold (0--255)              |
+| `downlimit`     | `float`          | `255.0` | Lower brightness threshold (0--255)              |
+| `multiplier`    | `float`          | `1.0`   | Width multiplier                                 |
+| `base_width`    | `float`          | `0.0`   | Baseline stroke width in mm                      |
+| `dispersion`    | `float`          | `0.0`   | Random perpendicular offset                      |
+| `shear`         | `float`          | `0.0`   | Shear distortion angle in degrees                |
+| `raw`           | `dict[str, str]` | `{}`    | All original XML attributes                      |
 
 `raw` includes every attribute from the XML element, including algorithm-specific keys not promoted to named fields (e.g. `vert_disp`, `enbl_dotted`, `type_conv`). See the [File Format](file-format.md) reference for the complete attribute catalogue.
 
----
+______________________________________________________________________
 
 ### `MaskInfo`
 
 Mask settings from a `<MaskData>` element.
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| `mask_type` | `int` | `0` | Mask mode: 0 = none, 1 = raster |
-| `invert` | `bool` | `False` | Whether the mask is inverted |
-| `tolerance` | `float` | `0.0` | Edge tolerance |
+| Field       | Type    | Default | Description                     |
+| ----------- | ------- | ------- | ------------------------------- |
+| `mask_type` | `int`   | `0`     | Mask mode: 0 = none, 1 = raster |
+| `invert`    | `bool`  | `False` | Whether the mask is inverted    |
+| `tolerance` | `float` | `0.0`   | Edge tolerance                  |
 
 Maps from XML: `invert_mask` -> `invert` (any value other than `"0"` is `True`).
 
----
+______________________________________________________________________
 
 ## Constants
 
@@ -422,7 +422,7 @@ print(NUMERIC_PARAMS)
 
 These are the XML attribute names (not the Python field names). Most map directly to `FillParams` fields; `vert_disp` is only available in `FillParams.raw`.
 
----
+______________________________________________________________________
 
 ## Error handling
 
@@ -460,7 +460,7 @@ else:
         print("No source image embedded")
 ```
 
----
+______________________________________________________________________
 
 ## Thread safety
 
@@ -470,7 +470,7 @@ The `loguru` logger used internally is thread-safe.
 
 `replace_source_image()` performs file I/O (copy + XML write) and is **not** safe to call concurrently on the same output file.
 
----
+______________________________________________________________________
 
 ## Performance
 

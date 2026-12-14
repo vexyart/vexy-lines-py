@@ -1,7 +1,7 @@
 # Data Model
 
 `vexy-lines-py` represents a parsed `.lines` document as a tree of typed
-dataclasses.  All types are importable from `vexy_lines` directly.
+dataclasses. All types are importable from `vexy_lines` directly.
 
 ## Type hierarchy
 
@@ -89,7 +89,7 @@ SourceImageInfo                     one decoded <SourcePict> payload
 
 `LinesDocument.groups` is a flat list of top-level nodes. Each node is either
 a `GroupInfo` (with its own `children` list) or a `LayerInfo` (with a `fills`
-list).  Groups nest recursively.
+list). Groups nest recursively.
 
 ```python
 from vexy_lines import parse, GroupInfo, LayerInfo
@@ -116,26 +116,26 @@ walk(doc.groups)
 
 The `fill_type` field on `FillParams` is the MCP-compatible algorithm name:
 
-| `fill_type` | XML element |
-|---|---|
-| `"linear"` | `LinearStrokesTmpl` |
-| `"wave"` | `SigmoidStrokesTmpl` |
-| `"circular"` | `CircleStrokesTmpl` |
-| `"radial"` | `RadialStrokesTmpl` |
-| `"spiral"` | `SpiralStrokesTmpl` |
-| `"scribble"` | `ScribbleStrokesTmpl` |
-| `"halftone"` | `HalftoneStrokesTmpl` |
-| `"handmade"` | `FreeCurveStrokesTmpl` (default) |
-| `"trace"` | `FreeCurveStrokesTmpl` with `type_conv="9"`, or `TracedAreaTmpl` |
-| `"fractals"` | `PeanoStrokesTmpl` |
-| `"source_strokes"` | `SourceStrokes` |
+| `fill_type`        | XML element                                                      |
+| ------------------ | ---------------------------------------------------------------- |
+| `"linear"`         | `LinearStrokesTmpl`                                              |
+| `"wave"`           | `SigmoidStrokesTmpl`                                             |
+| `"circular"`       | `CircleStrokesTmpl`                                              |
+| `"radial"`         | `RadialStrokesTmpl`                                              |
+| `"spiral"`         | `SpiralStrokesTmpl`                                              |
+| `"scribble"`       | `ScribbleStrokesTmpl`                                            |
+| `"halftone"`       | `HalftoneStrokesTmpl`                                            |
+| `"handmade"`       | `FreeCurveStrokesTmpl` (default)                                 |
+| `"trace"`          | `FreeCurveStrokesTmpl` with `type_conv="9"`, or `TracedAreaTmpl` |
+| `"fractals"`       | `PeanoStrokesTmpl`                                               |
+| `"source_strokes"` | `SourceStrokes`                                                  |
 
 The complete mapping is in `vexy_lines.types.FILL_TAG_MAP`.
 
 ## Image filter chain
 
 Each fill can carry an ordered list of `ImageFilterEntry` objects that are
-applied before stroke rendering.  Filter IDs 0–9 map to named operations:
+applied before stroke rendering. Filter IDs 0–9 map to named operations:
 
 ```python
 from vexy_lines.types import IMAGE_FILTER_TYPE_MAP
@@ -158,7 +158,7 @@ for fill in layer.fills:
 ## Source images
 
 A `.lines` file can embed more than one source image: one at document level
-and one per group.  `LinesDocument.source_images` lists them all:
+and one per group. `LinesDocument.source_images` lists them all:
 
 ```python
 for img in doc.source_images:
@@ -175,7 +175,7 @@ document-scope image's bytes (or `None` when absent).
 
 Every `FillParams.raw` dict and every `LayerInfo.grid_edges` entry holds the
 unmodified XML attribute strings for attributes the parser does not promote to
-named fields.  This is the escape hatch for algorithm-specific or
+named fields. This is the escape hatch for algorithm-specific or
 undocumented parameters:
 
 ```python

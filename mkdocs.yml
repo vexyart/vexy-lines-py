@@ -37,10 +37,8 @@ markdown_extensions:
   - admonition
   - toc:
       permalink: true
-
 hooks:
   - hooks/print_guide.py
-
 plugins:
   - fly
   # Explicit entry points keep print-site last when Fly registers theme aliases.
@@ -59,6 +57,6 @@ plugins:
             show_root_heading: true
             show_source: true
   - print-site:
-      include_css: false  # The hook supplies the plugin's MaterialX print styles for Fly.
+      include_css: false # The hook supplies the plugin's MaterialX print styles for Fly.
       add_to_navigation: true
       print_page_title: Print this guide

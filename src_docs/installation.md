@@ -24,10 +24,10 @@ uv add vexy-lines-py
 
 ## Runtime dependencies
 
-| Package | Why |
-|---------|-----|
+| Package  | Why                                          |
+| -------- | -------------------------------------------- |
 | `loguru` | Structured debug logging (silent by default) |
-| `pillow` | Image handling for `replace_source_image()` |
+| `pillow` | Image handling for `replace_source_image()`  |
 
 Two dependencies. Both are pure Python or ship pre-built wheels for all major platforms.
 

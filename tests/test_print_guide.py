@@ -9,7 +9,7 @@ def test_print_guide_contains_themed_pages_and_expanded_topics() -> None:
     guide = (site / "print_page/index.html").read_text(encoding="utf-8")
 
     assert 'id="print-site-page"' in guide
-    assert '<vexy-menu ' in guide and '<vexy-footer ' in guide
+    assert "<vexy-menu " in guide and "<vexy-footer " in guide
     assert 'data-fly-hue="teal"' in guide
     assert 'href="https://fontlab.dev/fontlab-www-docstheme/fly/latest/fly.css' in guide
     for asset in ("css/print-site.css", "css/print-site-materialx.css"):
